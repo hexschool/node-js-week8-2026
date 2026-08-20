@@ -1,6 +1,9 @@
 require('dotenv').config()
 const { DataSource } = require('typeorm')
-
+const Class = require('../entities/Class')
+const Grade = require('../entities/Grade')
+const Student = require('../entities/Student')
+const Subject = require('../entities/Subject')
 // ============================================================
 // TODO：把你設計的 entity require 進來，然後加進下方的 entities 陣列
 //（沒註冊的 entity，migration:generate 看不到它，所以這張資料表就不會被建出來）
@@ -19,6 +22,10 @@ const dataSource = new DataSource({
 
   entities: [
     // TODO: 你的 entities
+    Class,
+    Grade,
+    Student,
+    Subject,
   ],
   migrations: ['db/migrations/*.js'],
 })

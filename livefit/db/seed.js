@@ -30,6 +30,57 @@ async function main() {
   //     （TypeORM 會自動取出它的 id 填進外鍵），寫法範例：
   //      courseRepo.save({ name: '...', user: 教練物件, skill: 技能物件 })
   // ======================================================================
+  const skillRepo = dataSource.getRepository("Skill")
+  const userRepo = dataSource.getRepository("User")
+  const couserRepo = dataSource.getRepository("Course")
+
+  const skillWeightTraining = await skillRepo.save({ name : '重訓' })
+  const skillYoga = await skillRepo.save({ name : '瑜珈' })
+  const skillSpinning  = await skillRepo.save({ name : '飛輪' })
+
+  const user1  = await userRepo.save({ name : '海格教練', email: 'coach1@livefit.tw', role: 'COACH' })
+  const user2  = await userRepo.save({ name : '小美教練', email: 'coach2@livefit.tw', role: 'COACH' })
+
+  // 肌力入門班、週末飛輪、晨間瑜珈、核心特訓
+  await couserRepo.save({
+    name: '肌力入門班',
+    description: '肌耐力訓練課程',
+    start_at: '2026-08-01 08:00',
+    end_at: '2026-08-10 08:00',
+    max_participants: 10,
+    user: user1,
+    skill: skillWeightTraining,
+  })
+
+  await couserRepo.save({
+    name: '週末飛輪',
+    description: '飛輪訓練課程',
+    start_at: '2026-08-01 08:00',
+    end_at: '2026-08-10 08:00',
+    max_participants: 10,
+    user: user2,
+    skill: skillSpinning,
+  })
+
+  await couserRepo.save({
+    name: '晨間瑜珈',
+    description: '晨間瑜珈訓練課程',
+    start_at: '2026-08-01 08:00',
+    end_at: '2026-08-10 08:00',
+    max_participants: 20,
+    user: user2,
+    skill: skillYoga,
+  })
+
+  await couserRepo.save({
+    name: '核心特訓',
+    description: '核心訓練課程',
+    start_at: '2026-08-01 08:00',
+    end_at: '2026-08-10 08:00',
+    max_participants: 15,
+    user: user1,
+    skill: skillWeightTraining,
+  })
 
   console.log('🌱 seed 完成')
   await dataSource.destroy()
