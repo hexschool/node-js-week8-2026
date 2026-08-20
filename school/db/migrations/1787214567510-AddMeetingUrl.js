@@ -7,8 +7,8 @@
  * @class
  * @implements {MigrationInterface}
  */
-module.exports = class AddRetakeScore1787211764864 {
-    name = 'AddRetakeScore1787211764864'
+module.exports = class AddMeetingUrl1787214567510 {
+    name = 'AddMeetingUrl1787214567510'
 
     /**
      * @param {QueryRunner} queryRunner

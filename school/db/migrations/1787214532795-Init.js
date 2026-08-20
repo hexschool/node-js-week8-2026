@@ -7,20 +7,20 @@
  * @class
  * @implements {MigrationInterface}
  */
-module.exports = class AddMeetingUrl1787211683866 {
-    name = 'AddMeetingUrl1787211683866'
+module.exports = class Init1787214532795 {
+    name = 'Init1787214532795'
 
     /**
      * @param {QueryRunner} queryRunner
      */
     async up(queryRunner) {
-        await queryRunner.query(`ALTER TABLE "COURSE" ADD "meeting_url" character varying(2048)`);
+        await queryRunner.query(`ALTER TABLE "GRADE" DROP COLUMN "retake_score"`);
     }
 
     /**
      * @param {QueryRunner} queryRunner
      */
     async down(queryRunner) {
-        await queryRunner.query(`ALTER TABLE "COURSE" DROP COLUMN "meeting_url"`);
+        await queryRunner.query(`ALTER TABLE "GRADE" ADD "retake_score" integer`);
     }
 }
