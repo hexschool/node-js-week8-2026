@@ -10,6 +10,7 @@ const { dataSource } = require('./data-source')
 async function clearAll() {
   const ORDER = [
     // TODO: 按「你的」FK 依賴順序填 entity name（先刪 Grade，再 Student，最後 Class / Subject）
+    'Grade', 'Student', 'Class', 'Subject'
   ]
   for (const name of ORDER) {
     if (dataSource.hasMetadata(name)) {
@@ -31,6 +32,28 @@ async function main() {
   //      studentRepo.save({ name: '...', class: 班級物件 })
   //      gradeRepo.save({ score: 95, student: 學生物件, subject: 科目物件 })
   // ================================================================================
+  const classRepo = dataSource.getRepository('Class')
+  const subjectRepo = dataSource.getRepository('Subject')
+  const studentRepo = dataSource.getRepository('Student')
+  const gradeRepo = dataSource.getRepository('Grade')
+
+  const class1 = await classRepo.save({ name: '一年一班' })
+  const class2 = await classRepo.save({ name: '一年二班' })
+
+  const chinese = await subjectRepo.save({ name: '國語' })
+  const english = await subjectRepo.save({ name: '英文' })
+
+  const studentA = await studentRepo.save({ name: '王小明', class: class1 })
+  const studentB = await studentRepo.save({ name: '陳小明', class: class2 })
+  const studentC = await studentRepo.save({ name: '黃小明', class: class1 })
+
+  await gradeRepo.save({ score: 90, student: studentA, subject: chinese })
+  await gradeRepo.save({ score: 95, student: studentB, subject: chinese })
+  await gradeRepo.save({ score: 85, student: studentC, subject: chinese })
+
+  await gradeRepo.save({ score: 85, student: studentA, subject: english })
+  await gradeRepo.save({ score: 90, student: studentB, subject: english })
+  await gradeRepo.save({ score: 88, student: studentC, subject: english })
 
   console.log('🌱 seed 完成')
   await dataSource.destroy()
